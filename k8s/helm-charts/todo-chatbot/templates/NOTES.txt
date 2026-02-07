@@ -1,0 +1,23 @@
+Thank you for installing {{ .Chart.Name }}.
+
+Your release is named {{ .Release.Name }}.
+
+To learn more about the release, try:
+
+  $ helm status {{ .Release.Name }}
+  $ helm get all {{ .Release.Name }}
+
+The Todo Chatbot application should be accessible at:
+
+Frontend: http://{{ .Release.Name }}-frontend:{{ .Values.frontend.service.port }}
+Backend: http://{{ .Release.Name }}-backend:{{ .Values.backend.service.port }}
+
+For NodePort access to the frontend (when using NodePort service type):
+  kubectl get nodes -o wide
+  kubectl get svc {{ .Release.Name }}-frontend
+
+Configuration values used:
+  Frontend replicas: {{ .Values.frontend.replicaCount }}
+  Backend replicas: {{ .Values.backend.replicaCount }}
+  Frontend image: {{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag }}
+  Backend image: {{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}
